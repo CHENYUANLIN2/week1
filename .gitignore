@@ -1,0 +1,23 @@
+# Python 虚拟环境（绝对不要提交，体积巨大）
+.venv/
+venv/
+env/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Jupyter 临时文件
+.ipynb_checkpoints/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 环境变量与密钥
+.env
+*.env
