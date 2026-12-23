@@ -24,20 +24,30 @@ week1/
   - `matplotlib 3.11.2` — 画图
   - `jupyterlab 4.7.0` — 交互式笔记本（已就绪）
 
-**怎么激活环境**（在 `week1` 目录下打开终端）：
-```bash
-# Windows Git Bash
-source .venv/Scripts/activate
-# 之后直接用 python、pip 即可
-python --version
-```
+**先确认你用的是哪个终端**，不同终端写法不同（用绝对路径最省事，不用先 cd）：
 
-不激活也可以，直接用完整路径：`.venv/Scripts/python.exe`
+- **PowerShell**（Win10/11 默认）：调用带引号的程序前要加 `&`
+  ```powershell
+  & "C:\Users\chen\WorkBuddy\2026-12-21-15-14-25\week1\.venv\Scripts\python.exe" --version
+  ```
+- **cmd**：不需要 `&`
+  ```cmd
+  "C:\Users\chen\WorkBuddy\2026-12-21-15-14-25\week1\.venv\Scripts\python.exe" --version
+  ```
+- **Git Bash**：先 `cd` 到 week1，再用相对路径
+  ```bash
+  cd /c/Users/chen/WorkBuddy/2026-12-21-15-14-25/week1
+  .venv/Scripts/python.exe --version
+  ```
+
+也可以激活环境后直接敲 `python`：Git Bash 用 `source .venv/Scripts/activate`，cmd 用 `.venv\Scripts\activate.bat`，PowerShell 用 `& ".\.venv\Scripts\Activate.ps1"`（若提示禁止运行脚本，先执行 `Set-ExecutionPolicy -Scope Process Bypass`）。
 
 ## 二、怎么运行清洗脚本
 
-```bash
-.venv/Scripts/python.exe clean_titanic.py
+下面以 **PowerShell** 为例（其他终端把开头的 `&` 去掉，或按上面换成 Bash 写法）：
+
+```powershell
+& "C:\Users\chen\WorkBuddy\2026-12-21-15-14-25\week1\.venv\Scripts\python.exe" "C:\Users\chen\WorkBuddy\2026-12-21-15-14-25\week1\clean_titanic.py"
 ```
 
 脚本会打印每一步的过程，并把清洗结果保存到 `data/titanic_clean.csv`。
@@ -72,10 +82,21 @@ python --version
 
 ## 附：怎么打开 Jupyter notebook
 
-JupyterLab 已装好。在 `week1` 目录运行：
-```bash
-.venv/Scripts/python.exe -m jupyter lab
+JupyterLab 已装好，直接带上 notebook 的绝对路径启动，就不需要在文件浏览器里找了：
+
+**PowerShell**（注意开头的 `&`）：
+```powershell
+& "C:\Users\chen\WorkBuddy\2026-12-21-15-14-25\week1\.venv\Scripts\python.exe" -m jupyter lab "C:\Users\chen\WorkBuddy\2026-12-21-15-14-25\week1\notebooks\week1_cleaning.ipynb"
 ```
-浏览器会自动打开。进入 `notebooks/` 目录，打开 `week1_cleaning.ipynb` 就能边看边跑。
+
+**cmd**：把上面开头的 `& ` 去掉即可。
+
+**Git Bash**：
+```bash
+cd /c/Users/chen/WorkBuddy/2026-12-21-15-14-25/week1
+.venv/Scripts/python.exe -m jupyter lab notebooks/week1_cleaning.ipynb
+```
+
+如果只运行 `jupyter lab` 不带文件参数，浏览器打开后需要双击左侧的 `notebooks` 文件夹才能看到 `week1_cleaning.ipynb`。
 
 notebook 里的数据路径是 `../data/titanic.csv`（相对 notebooks 子目录回退一层），已经用 nbclient 实际跑通：20 个 cell 全部成功、0 错误、图表正常显示。
